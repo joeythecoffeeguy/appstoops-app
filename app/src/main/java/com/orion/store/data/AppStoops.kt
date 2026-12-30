@@ -48,6 +48,9 @@ object AppStoops {
     const val UPSTREAM = "https://github.com/RookieEnough/Orion-Store"
 
     /** This build's own source, as the GPL asks. */
+    /** The site's categories are typed by hand, so "tools" and "Tools" both exist: one spelling, first letter upper case. */
+    fun category(raw: String): String = raw.trim().replace(Regex("\\s+"), " ").ifEmpty { "Utility" }.replaceFirstChar { it.uppercase() }
+
     const val SOURCE = "https://github.com/joeythecoffeeguy/appstoops-app"
     const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
     /** Screens that belong to Orion's own developer (ads, app submissions to Orion's catalog, Orion's release notes). They never open here. */
@@ -256,7 +259,7 @@ object AppStoops {
                     })
                     put("downloadUrl", file) // a set of pieces is stored under a name ending .apk; the installer reads the file itself to tell
                     o.s("pkg").ifEmpty { null }?.let { put("packageName", it) }
-                    put("category", o.s("category").ifEmpty { "Utility" })
+                    put("category", category(o.s("category")))
                     val fresh = (o.l("added") ?: 0).let { it > 0 && now - it < NEW_DAYS * 86_400_000L }
                     putJsonArray("tags") { add(JsonPrimitive(if (original) "Original" else "Enhanced")); if (fresh) add(JsonPrimitive(NEW_TAG)); if (o.b("isBeta")) add(JsonPrimitive(TEST_TAG)) }
                     put("platform", Platform.ANDROID)

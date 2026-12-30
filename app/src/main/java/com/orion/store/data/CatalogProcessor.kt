@@ -761,7 +761,8 @@ object CatalogProcessor {
         if (apps.isEmpty()) return emptyList()
         val map = apps.associateBy { it.id }
         val byCat = LinkedHashMap<String, MutableList<AppItem>>(); val byTag = LinkedHashMap<String, MutableList<AppItem>>()
-        apps.forEach { a -> val c = canonicalCategory(a.category); if (c != "All") byCat.getOrPut(c) { mutableListOf() } += a; a.tags.forEach { byTag.getOrPut(it) { mutableListOf() } += a } }
+        val catName = HashMap<String, String>() // AppStoops: "tools" and "Tools" are one row; two rows with one id crash the list
+        apps.forEach { a -> val c = canonicalCategory(a.category).let { catName.getOrPut(it.lowercase()) { it } }; if (c != "All") byCat.getOrPut(c) { mutableListOf() } += a; a.tags.forEach { byTag.getOrPut(it) { mutableListOf() } += a } }
         val out = mutableListOf(
             // AppStoops: the big card shows what went up last, not a random pick
             StoreCollection("hero_daily", ctx?.getString(R.string.relay_featured_today) ?: "Featured Today", CollectionType.HERO, apps = AppStoops.latest(apps).take(5)),

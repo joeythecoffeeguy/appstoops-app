@@ -142,4 +142,17 @@ class SwitchTest {
         assertEquals(com.orion.store.data.Tab.ANDROID, com.orion.store.ui.startupDestination(Settings(dock1Tabs = listOf("orbit", "android"), hiddenTabs = emptyList()), isTv = false).first)
         assertTrue(com.orion.store.ui.GUIDE.none { it.first == com.orion.store.R.string.guide_orbit })
     }
+
+    /** 2.0.5 crashed on Home: the site had "Tools" and "tools", which made two rows with the id cat_tools. */
+    @Test fun categoriesSpeltTwoWaysAreOneRow() {
+        assertEquals("Tools", AppStoops.category("tools")); assertEquals("Tools", AppStoops.category(" Tools "))
+        assertEquals("Music & Audio", AppStoops.category("music  & Audio")); assertEquals("Utility", AppStoops.category(""))
+        val mixed = listOf("Tools", "tools", "Tools", "tools", "TOOLS", "tools", "music", "Music", "music", "news", "News", "news")
+            .mapIndexed { i, c -> com.orion.store.data.AppItem(id = "a$i", name = "App $i", category = c, platform = com.orion.store.data.Platform.ANDROID) }
+        val rows = com.orion.store.data.CatalogProcessor.storefront(mixed, com.orion.store.data.Platform.ANDROID, seed = 3)
+        assertEquals(rows.map { it.id }.distinct().size, rows.size)
+        assertEquals(1, rows.count { it.id == "cat_tools" }); assertEquals(6, rows.first { it.id == "cat_tools" }.apps.size)
+        val cards = com.orion.store.data.homepageCategoryCards(mixed)
+        assertEquals(cards.map { it.id }.distinct().size, cards.size)
+    }
 }
