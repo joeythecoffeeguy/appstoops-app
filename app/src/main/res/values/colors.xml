@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#FCF8FE</color>
+    <color name="splash_shape">#4C4ECD</color>
+    <color name="splash_logo">#FBF7FF</color>
+    <!-- AppStoops red: the download block keeps it in every theme -->
+    <color name="splash_accent">#FF1F4B</color>
+    <color name="launcher_bg">#4C4ECD</color>
+</resources>

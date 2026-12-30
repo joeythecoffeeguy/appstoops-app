@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push messages (Firebase). The values of the AppStoops build are left out of the public source:
+     put your own Firebase project's values here. With these placeholders the app builds; push messages will not work. -->
+<resources>
+    <string name="google_app_id" translatable="false">REPLACE_ME</string>
+    <string name="gcm_defaultSenderId" translatable="false">REPLACE_ME</string>
+    <string name="google_api_key" translatable="false">REPLACE_ME</string>
+    <string name="google_crash_reporting_api_key" translatable="false">REPLACE_ME</string>
+    <string name="project_id" translatable="false">REPLACE_ME</string>
+    <string name="google_storage_bucket" translatable="false">REPLACE_ME</string>
+</resources>
